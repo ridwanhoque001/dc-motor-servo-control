@@ -1,0 +1,124 @@
+
+======== A1 models ========
+theta/Va = 2.0/[s(s^2+12.0s+20.02)],  Ka*g = 20.0
+motor poles [-9.9975 -2.0025]
+theta/Td = -(1/J)(s+Ra/La)/[s(...)] coeff: 100.0
+
+======== A2 state space ========
+A=
+ [[  0.     1.     0.  ]
+ [  0.   -10.     1.  ]
+ [  0.    -0.02  -2.  ]] 
+B= [[0. 0. 2.]] C= [[1 0 0]]
+tf from ss: <TransferFunction>: sys[46]
+Inputs (1): ['u[0]']
+Outputs (1): ['y[0]']
+
+            + 2
+  ----------------------
+  s^3 + 12 s^2 + 20.02 s
+eig(A) [ 0.     -9.9975 -2.0025]
+
+======== A3 time response ========
+speed: wn=4.4744 zeta=1.3410 final=0.09990
+1st-order: gain 0.2001/(s+2.0025) tau=0.4994 Tr=1.0986 Ts=1.9975
+exact Ts(speed): 2.0697386014454904
+K=1 CL poles [-10.23487+0.j       -0.88257+1.08406j  -0.88257-1.08406j]
+{'RiseTime': 1.4034437849829373, 'SettlingTime': 4.3992564798503615, 'SettlingMin': 0.9020420439121823, 'SettlingMax': 1.0766781023647811, 'Overshoot': 7.667810236478112, 'Undershoot': 0.0, 'Peak': 1.0766781023647811, 'PeakTime': 3.009307346646106, 'SteadyStateValue': 1.0}
+
+======== A4 stability ========
+Kcrit = 12.0120, w = 4.4744
+K=20 poles [-12.86152+0.j        0.43076+5.56012j   0.43076-5.56012j]
+
+======== A5 errors ========
+Kv = 0.99900 K, e_ramp(K=1)=1.00100
+dist err (K=1, Td=0.01): 0.09999999999999999
+sensitivity S_e,Kt = -0.9990009990009989
+
+======== A6 root locus ========
+zeta=0.5912  theta=53.761 deg
+breakaway candidates [-7.05396 -0.94604]
+S1 dominant pole -0.8701+1.1871j, K=1.1113
+S1 CL poles [-10.25984+0.j       -0.87008+1.18711j  -0.87008-1.18711j]
+{'RiseTime': 1.2648956265732312, 'SettlingTime': 4.131095291042361, 'SettlingMin': 0.9043780386464642, 'SettlingMax': 1.0988539987855055, 'Overshoot': 9.88539987855055, 'Undershoot': 0.0, 'Peak': 1.0988539987855055, 'PeakTime': 2.7585489728458765, 'SteadyStateValue': 1.0}
+2nd-order Tp=2.6464 Ts=4.5973, Kv=1.1102
+
+======== A7 lead (S2) ========
+desired (-2+2.7287527076836824j)
+angle from 0=126.239, from -pf=18.840, pole angle=34.921, pc=5.9085
+Kc = 6.8138   (|s||s+pf||s+pc|/20)
+Kv lead = 2.3070
+lead CL poles [-11.90598+0.j       -2.     +2.72875j  -2.     -2.72875j
+  -2.0025 +0.j     ] zeros [-2.0025+0.j]
+{'RiseTime': 0.5679194776344372, 'SettlingTime': 1.8428407539566434, 'SettlingMin': 0.9061453333279818, 'SettlingMax': 1.0951513093541978, 'Overshoot': 9.51513093541978, 'Undershoot': 0.0, 'Peak': 1.0951513093541978, 'PeakTime': 1.2517408894799842, 'SteadyStateValue': 1.0}
+
+======== A7 lag (S3) ========
+  lag scan z=0.1 p=0.01: OS=13.78% Ts=7.405
+  lag scan z=0.05 p=0.005: OS=11.65% Ts=2.059
+  lag scan z=0.01 p=0.001: OS=9.95% Ts=1.887
+imperfect cancel poles [-11.93241+0.j       -2.1682 +2.78008j  -2.1682 -2.78008j
+  -1.83991+0.j     ] 5.655219104186049 1.7212460640739096
+angle of lag at sD: -0.6205966506461108
+new dominant (-1.9799412411893675+2.7013850114750393j) new gain 6.8085637531743 vs Kc 6.813844757269898
+Kv lag-lead (Kc kept) 23.0704081205888 ratio 10.0
+lag-lead CL poles [-11.90109+0.j       -1.97944+2.70322j  -1.97944-2.70322j
+  -2.0025 +0.j       -0.051  +0.j     ]
+{'RiseTime': 0.5689532396558067, 'SettlingTime': 2.059068867325777, 'SettlingMin': 0.915289036747945, 'SettlingMax': 1.116540073811387, 'Overshoot': 11.654007381138708, 'Undershoot': 0.0, 'Peak': 1.116540073811387, 'PeakTime': 1.2462785249603385, 'SteadyStateValue': 1.0}
+unc S1 ramp err @t=80: 0.9007616654183295
+lead ramp err @t=80: 0.43345570428436986
+laglead ramp err @t=80: 0.05014373764076652
+
+======== A8 frequency response, K = K_S1 ========
+GM=10.8091 (20.676 dB) PM=58.029 wpc=4.4744 wgc=0.9903
+Kdc of K*G (=Kv): 1.110171578559413
+zeta from PM 0.5829131319282127 OS 10.500135387507596
+BW from zeta, Ts(2nd-order): 1.7474098983143387  exact: 1.6894319555284936
+asymptotic: wgc~1.1102, phase there -125.340, PM~54.660; |L| at wpc (asym)=0.1110 -> GM~19.090 dB
+Nyquist real-axis crossing at K=K_S1: -0.0925142982132844
+
+======== A9.1 S4 ========
+PM required 58.59306826496366
+w=0.9707  K=1.0849  (RL gave 1.1113)
+{'RiseTime': 1.2918203646677493, 'SettlingTime': 4.198416185170185, 'SettlingMin': 0.9012333013159707, 'SettlingMax': 1.0936235585090155, 'Overshoot': 9.36235585090155, 'Undershoot': 0.0, 'Peak': 1.0936235585090155, 'PeakTime': 2.8124005855787457, 'SteadyStateValue': 1.0}
+
+======== A9.2 S5 lag ========
+K for Kv=5: 5.005
+PM target 68.593, wc=0.6406, |KG|=17.406 dB, zero=0.06406, pole=0.00864, Klag=0.13480
+S5 margins (np.float64(17.212166670339236), np.float64(63.586687244485404), np.float64(4.399418600059654), np.float64(0.643470259558284))
+{'RiseTime': 1.9287891055904085, 'SettlingTime': 23.932730126509558, 'SettlingMin': 0.9045360595154118, 'SettlingMax': 1.0912454406125365, 'Overshoot': 9.124544061253648, 'Undershoot': 0.0, 'Peak': 1.0912454406125365, 'PeakTime': 4.703883635062322, 'SteadyStateValue': 1.0}
+S5 Kv 5.0
+
+======== A9.3 S6 lead ========
+K for Kv=3: 3.003
+uncompensated PM=32.6956 at 2.0523, GM=4.000000000000001
+phimax=27.3044 beta=0.37107 |G| needed=-4.3055 dB wmax=2.7761 T=0.59134 zero=1.6911 pole=4.5573
+S6 margins (np.float64(4.5312448689954925), np.float64(47.58978687811077), np.float64(7.0573361519133835), np.float64(2.7761000224843877))
+{'RiseTime': 0.42920854555537646, 'SettlingTime': 2.3200461921912243, 'SettlingMin': 0.9023183086212526, 'SettlingMax': 1.2036188129857792, 'Overshoot': 20.36188129857792, 'Undershoot': 0.0, 'Peak': 1.2036188129857792, 'PeakTime': 1.0092200936031825, 'SteadyStateValue': 1.0}
+S6 Kc total gain 8.092875641942365
+  corr=10: phimax=27.304 beta=0.37107 wmax=2.7761 zero=1.6911 pole=4.5573 PM=47.590 OS=20.36 Ts=2.320 Tp=1.009
+  corr=12: phimax=29.304 beta=0.34278 wmax=2.8402 zero=1.6629 pole=4.8512 PM=48.630 OS=19.16 Ts=2.237 Tp=0.982
+  corr=14: phimax=31.304 beta=0.31615 wmax=2.9066 zero=1.6343 pole=5.1695 PM=49.658 OS=17.98 Ts=2.170 Tp=0.956
+  corr=16: phimax=33.304 beta=0.29108 wmax=2.9756 zero=1.6054 pole=5.5152 PM=50.670 OS=16.82 Ts=2.103 Tp=0.930
+
+======== A10 op-amp ========
+best lead picks (err,C1,C2,R1,R2):
+(np.float64(0.008839566318664916), 1.5e-06, 3.2999999999999996e-07, 330000.0, 509999.99999999994)
+(np.float64(0.008839566318664916), 1.5e-06, 4.7e-07, 330000.0, 360000.0)
+(np.float64(0.008839566318664916), 1.5e-06, 3.2999999999999997e-06, 330000.0, 51000.0)
+(np.float64(0.008839566318664916), 1.5e-06, 4.7e-06, 330000.0, 36000.0)
+(np.float64(0.008839566318664916), 3.2999999999999997e-06, 3.2999999999999996e-07, 150000.0, 509999.99999999994)
+C=1uF: 509999.99999999994 160000.0 1.9607843137254906 6.25
+lag zero 0.05 -> R = 1999999.9999999998 ohm with 10uF (2 x 1M in series)
+lag pole 0.005 -> R_eff = 20000000.0 ohm with 10uF (T-network 1M-1M-Rt)
+Rt 47000.0 Reff 23276595.74468085 pole 0.004296160877513711 DC ratio 11.638297872340425
+Rt 51000.0 Reff 21607843.1372549 pole 0.004627949183303085 DC ratio 10.80392156862745
+Rt 56000.0 Reff 19857142.85714286 pole 0.0050359712230215814 DC ratio 9.928571428571429
+
+======== A11 state feedback ========
+rank ctrb 3 rank obsv 3 det -7.999999999999998 1.0000000000000004
+desired char poly [  1.       28.      205.78437 915.68731]
+K = [[457.84365  12.88218   8.     ]]
+N = [[457.84365]]
+{'RiseTime': 0.2901257217172495, 'SettlingTime': 0.9325469626625876, 'SettlingMin': 0.9129162282433231, 'SettlingMax': 1.0929763944642208, 'Overshoot': 9.297639446422078, 'Undershoot': 0.0, 'Peak': 1.0929763944642208, 'PeakTime': 0.635513485666356, 'SteadyStateValue': 1.0}
+observer poles [(-40+54.57505415367365j), (-40-54.57505415367365j), -200] L = [   268.       17342.41654 875637.1141 ]
+char poly obs [     1.         280.       20578.43654 915687.30718]
